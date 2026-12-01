@@ -9,7 +9,6 @@ import AccessRequests from './pages/AccessRequests';
 import Records from './pages/Records';
 import RecordDetail from './pages/RecordDetail';
 
-
 function RequireAdmin() {
   const { profile, loading } = useAuth();
   if (loading) return <div className="center-screen">Loading…</div>;
@@ -19,7 +18,7 @@ function RequireAdmin() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
